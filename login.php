@@ -4,7 +4,7 @@ include 'db.php';
 
 if (isset($_POST['connexion'])) {
     $login = $_POST['login'];
-    $password = sha1($_POST['password']); // Hachage sha1() 
+    $password = sha1($_POST['password']); 
 
     $stmt = $pdo->prepare("SELECT * FROM utilisateurs WHERE login = ? AND password = ?");
     $stmt->execute([$login, $password]);
